@@ -1,4 +1,4 @@
-Ipinfo provides information on an IP address.
+Ipinfo is a small CLI tool that provides information on an IP address.
 
 ```
 $ go install github.com/jreisinger/ipinfo@latest
@@ -8,3 +8,5 @@ asn: Cloudflare, Inc.
 dns: one.one.one.one
 geo: Sydney, Australia
 ```
+
+It's easy to extend, just implement the `Checker` interface. 
