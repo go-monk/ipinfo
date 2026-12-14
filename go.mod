@@ -1,4 +1,4 @@
-module github.com/jreisinger/ipinfo
+module gomonk.dev/ipinfo
 
 go 1.27
 

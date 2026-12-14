@@ -5,7 +5,7 @@ import (
 	"net"
 	"os"
 
-	"github.com/jreisinger/ipinfo/check"
+	"gomonk.dev/ipinfo/check"
 )
 
 func init() {
