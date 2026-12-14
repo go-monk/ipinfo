@@ -30,6 +30,7 @@ func main() {
 		&check.DNS{},
 		&check.Geo{},
 		&check.RDAP{},
+		&check.Shodan{},
 		&check.Tor{},
 	)
 }
