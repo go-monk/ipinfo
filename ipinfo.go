@@ -26,8 +26,8 @@ func main() {
 
 	check.Do(addr,
 		&check.ASN{},
+		&check.Cloud{},
 		&check.DNS{},
 		&check.Geo{},
-		&check.AWS{},
 	)
 }

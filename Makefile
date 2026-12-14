@@ -1,4 +1,4 @@
-HOSTS := empatica.com ist.ac.at euba.sk
+HOSTS := amazon.com spotify.com oracle.com
 
 .PHONY: test
 test:
