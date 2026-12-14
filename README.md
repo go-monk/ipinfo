@@ -1,8 +1,9 @@
 Ipinfo is a small CLI tool that provides information on an IP address:
 
 ```sh
-go install gomonk.dev/ipinfo@latest
-ipinfo 1.1.1.1
+$ go install gomonk.dev/ipinfo@latest
+
+$ ipinfo 1.1.1.1
 asn: Cloudflare, Inc.
 dns: one.one.one.one
 geo: Sydney, Australia
