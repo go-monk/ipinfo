@@ -24,7 +24,7 @@ type Geo struct {
 	country string
 }
 
-// donwload downloads a gz file from the URL and returns the path to the
+// download downloads a gz file from the URL and returns the path to the
 // downloaded and gunzipped file. If the file already exists its path is
 // returned and no download nor gunzipping happens.
 func download(URL string) (string, error) {
@@ -33,7 +33,16 @@ func download(URL string) (string, error) {
 		return "", err
 	}
 	baseFile := strings.TrimSuffix(path.Base(parsedURL.Path), ".gz")
-	dstPath := filepath.Join(os.TempDir(), baseFile)
+
+	cacheDir, err := os.UserCacheDir()
+	if err != nil {
+		return "", err
+	}
+	dir := filepath.Join(cacheDir, "ipinfo")
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return "", err
+	}
+	dstPath := filepath.Join(dir, baseFile)
 
 	if _, err := os.Stat(dstPath); err == nil {
 		return dstPath, nil // File already exists, skipping download.
@@ -57,13 +66,22 @@ func download(URL string) (string, error) {
 	}
 	defer gzReader.Close()
 
-	out, err := os.Create(dstPath)
+	// Write to a temp file and then rename it so
+	// a partial download never ends up at dstPath.
+	tmpFile, err := os.CreateTemp(dir, baseFile+".*.tmp")
 	if err != nil {
 		return "", err
 	}
-	defer out.Close()
+	defer os.Remove(tmpFile.Name()) // No-op once renamed.
 
-	if _, err = io.Copy(out, gzReader); err != nil {
+	if _, err := io.Copy(tmpFile, gzReader); err != nil {
+		tmpFile.Close()
+		return "", err
+	}
+	if err := tmpFile.Close(); err != nil {
+		return "", err
+	}
+	if err := os.Rename(tmpFile.Name(), dstPath); err != nil {
 		return "", err
 	}
 
