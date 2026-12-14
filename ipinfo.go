@@ -28,6 +28,7 @@ func main() {
 		&check.ASN{},
 		&check.Cloud{},
 		&check.DNS{},
+		&check.FireHOL{},
 		&check.Geo{},
 		&check.RDAP{},
 		&check.Shodan{},

@@ -7,6 +7,7 @@ $ ipinfo 1.1.1.1
 asn     CLOUDFLARENET - Cloudflare, Inc.
 cloud   false
 dns     one.one.one.one
+firehol false
 geo     Sydney, Australia
 rdap    APNIC-LABS 1.1.1.0/24, abuse: helpdesk@apnic.net
 shodan  ports: 53,80,443,2082,2087,2095, tags: pqc
