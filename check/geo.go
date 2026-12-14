@@ -17,7 +17,7 @@ type Geo struct {
 func (g *Geo) Check(addr netip.Addr) error {
 	name := fmt.Sprintf("dbip-city-lite-%s.mmdb", time.Now().Format("2006-01"))
 	url := "https://download.db-ip.com/free/" + name + ".gz"
-	filename, err := downloadGz(url, name)
+	filename, err := download(url, name)
 	if err != nil {
 		return fmt.Errorf("geo: downloading %s: %w", url, err)
 	}

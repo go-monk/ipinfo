@@ -21,7 +21,7 @@ func (a *ASN) Check(addr netip.Addr) error {
 	url := "https://iptoasn.com/data/ip2asn-combined.tsv.gz"
 	// The URL doesn't change so include the month in the
 	// cached file name to refresh the data monthly.
-	filename, err := downloadGz(url, fmt.Sprintf(
+	filename, err := download(url, fmt.Sprintf(
 		"ip2asn-combined-%s.tsv",
 		time.Now().Format("2006-01"),
 	))

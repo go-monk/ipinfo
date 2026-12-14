@@ -7,6 +7,7 @@ $ ipinfo 1.1.1.1
 asn: CLOUDFLARENET - Cloudflare, Inc.
 dns: one.one.one.one
 geo: Sydney, Australia
+aws: false
 ```
 
 Or run it without installing:

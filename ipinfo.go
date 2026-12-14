@@ -28,5 +28,6 @@ func main() {
 		&check.ASN{},
 		&check.DNS{},
 		&check.Geo{},
+		&check.AWS{},
 	)
 }

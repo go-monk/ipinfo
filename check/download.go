@@ -8,12 +8,14 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
-// downloadGz downloads a gz file from the URL, gunzips it and stores it in the
-// temporary directory as name. It returns the path to the stored file. If
-// the file already exists its path is returned and nothing is downloaded.
-func downloadGz(URL, name string) (string, error) {
+// download downloads a file from the URL and stores it in the temporary
+// directory as name. If the URL ends with .gz the file is gunzipped. It
+// returns the path to the stored file. If the file already exists its path is
+// returned and nothing is downloaded.
+func download(URL, name string) (string, error) {
 	dir := filepath.Join(os.TempDir(), "ipinfo")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return "", err
@@ -36,11 +38,15 @@ func downloadGz(URL, name string) (string, error) {
 		return "", fmt.Errorf("can't download %v: %v", URL, resp.Status)
 	}
 
-	gzReader, err := gzip.NewReader(resp.Body)
-	if err != nil {
-		return "", err
+	var r io.Reader = resp.Body
+	if strings.HasSuffix(URL, ".gz") {
+		gzReader, err := gzip.NewReader(resp.Body)
+		if err != nil {
+			return "", err
+		}
+		defer gzReader.Close()
+		r = gzReader
 	}
-	defer gzReader.Close()
 
 	// Write to a temp file and then rename it so
 	// a partial download never ends up at dstPath.
@@ -50,7 +56,7 @@ func downloadGz(URL, name string) (string, error) {
 	}
 	defer os.Remove(tmpFile.Name()) // No-op once renamed.
 
-	if _, err := io.Copy(tmpFile, gzReader); err != nil {
+	if _, err := io.Copy(tmpFile, r); err != nil {
 		tmpFile.Close()
 		return "", err
 	}
