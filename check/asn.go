@@ -74,5 +74,8 @@ func (a *ASN) search(ip netip.Addr, tsvFile string) error {
 }
 
 func (a ASN) String() string {
-	return fmt.Sprintf("asn\t%s", a.description)
+	if a.number == "" || a.number == "0" {
+		return "" // AS0 means not routed.
+	}
+	return facts("asn", fmt.Sprintf("AS%s %s", a.number, a.description))
 }

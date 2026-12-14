@@ -89,11 +89,34 @@ func ripestat(call string, params url.Values, v any) error {
 
 func (r RPKI) String() string {
 	if len(r.origins) == 0 {
-		return "rpki\t-"
+		return ""
 	}
-	parts := make([]string, len(r.origins))
-	for i, o := range r.origins {
-		parts[i] = fmt.Sprintf("%s, AS%s %s", o.status, o.asn, r.prefix)
+	var status string
+	if len(r.origins) == 1 {
+		status = colorRPKI(r.origins[0].status)
+	} else {
+		// Several ASes announce the prefix; each has its own status.
+		parts := make([]string, len(r.origins))
+		for i, o := range r.origins {
+			parts[i] = fmt.Sprintf("AS%s %s", o.asn, colorRPKI(o.status))
+		}
+		status = strings.Join(parts, ", ")
 	}
-	return "rpki\t" + strings.Join(parts, "; ")
+	return facts(
+		"route", r.prefix.String(),
+		"rpki", status,
+	)
+}
+
+// colorRPKI colors a validation status: valid is good, unknown (no ROA) is
+// common but unprotected, invalid hints at a hijack or misconfiguration.
+func colorRPKI(status string) string {
+	switch {
+	case status == "valid":
+		return good(status)
+	case strings.HasPrefix(status, "invalid"):
+		return bad(status)
+	default:
+		return warn(status)
+	}
 }

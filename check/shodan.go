@@ -60,18 +60,19 @@ func (s *Shodan) Check(addr netip.Addr) error {
 
 func (s Shodan) String() string {
 	if !s.found {
-		return "shodan\t-"
+		return ""
 	}
 	ports := make([]string, len(s.ports))
 	for i, p := range s.ports {
 		ports[i] = strconv.Itoa(p)
 	}
-	parts := []string{"ports: " + strings.Join(ports, ",")}
-	if len(s.tags) > 0 {
-		parts = append(parts, "tags: "+strings.Join(s.tags, ","))
-	}
+	var vulns string
 	if len(s.vulns) > 0 {
-		parts = append(parts, "vulns: "+strings.Join(s.vulns, ","))
+		vulns = bad(strings.Join(s.vulns, ","))
 	}
-	return "shodan\t" + strings.Join(parts, ", ")
+	return facts(
+		"ports", strings.Join(ports, ","),
+		"tags", strings.Join(s.tags, ","),
+		"vulns", vulns,
+	)
 }

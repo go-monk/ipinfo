@@ -112,16 +112,13 @@ func (c *Cloud) match(addr netip.Addr, r Cloud) {
 
 func (c Cloud) String() string {
 	if c.provider == "" {
-		return "cloud\tfalse"
+		return ""
 	}
-	parts := []string{c.provider, "prefix: " + c.prefix.String()}
-	if c.region != "" {
-		parts = append(parts, "region: "+c.region)
-	}
-	if len(c.services) > 0 {
-		parts = append(parts, "services: "+strings.Join(c.services, ","))
-	}
-	return "cloud\t" + strings.Join(parts, ", ")
+	return facts(
+		"cloud", c.provider+" "+c.prefix.String(),
+		"region", c.region,
+		"services", strings.Join(c.services, ","),
+	)
 }
 
 func parseAWS(r io.Reader) ([]Cloud, error) {

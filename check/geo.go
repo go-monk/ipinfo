@@ -3,6 +3,7 @@ package check
 import (
 	"fmt"
 	"net/netip"
+	"strings"
 	"time"
 
 	"github.com/oschwald/geoip2-golang/v2"
@@ -40,5 +41,11 @@ func (g *Geo) Check(addr netip.Addr) error {
 }
 
 func (g Geo) String() string {
-	return fmt.Sprintf("geo\t%s, %s", g.city, g.country)
+	var parts []string
+	for _, p := range []string{g.city, g.country} {
+		if p != "" {
+			parts = append(parts, p)
+		}
+	}
+	return facts("geo", strings.Join(parts, ", "))
 }

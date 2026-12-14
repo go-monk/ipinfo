@@ -40,6 +40,10 @@ type rdapEntity struct {
 }
 
 func (r *RDAP) Check(addr netip.Addr) error {
+	if !addr.IsGlobalUnicast() || addr.IsPrivate() {
+		return nil
+	}
+
 	url := "https://rdap.org/ip/" + addr.String()
 	req, err := http.NewRequest(http.MethodGet, url, nil)
 	if err != nil {
@@ -123,15 +127,14 @@ func vcardEmail(vcard jsontext.Value) string {
 
 func (r RDAP) String() string {
 	if !r.found {
-		return "rdap\t-"
+		return ""
 	}
 	parts := []string{r.name}
 	for _, p := range r.prefixes {
 		parts = append(parts, p.String())
 	}
-	s := strings.Join(parts, " ")
-	if r.abuse != "" {
-		s += ", abuse: " + r.abuse
-	}
-	return "rdap\t" + s
+	return facts(
+		"network", strings.Join(parts, " "),
+		"abuse", r.abuse,
+	)
 }

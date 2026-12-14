@@ -73,7 +73,7 @@ func parsePrefixOrAddr(s string) (netip.Prefix, error) {
 
 func (f FireHOL) String() string {
 	if !f.listed {
-		return "firehol\tfalse"
+		return ""
 	}
-	return fmt.Sprintf("firehol\ttrue, prefix: %s", f.prefix)
+	return facts("blocklist", bad("firehol_level1 "+f.prefix.String()))
 }

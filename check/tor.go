@@ -51,5 +51,8 @@ func (t *Tor) Check(addr netip.Addr) error {
 }
 
 func (t Tor) String() string {
-	return fmt.Sprintf("tor\t%t", t.isExit)
+	if !t.isExit {
+		return ""
+	}
+	return facts("tor", warn("exit node"))
 }
