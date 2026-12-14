@@ -31,6 +31,7 @@ func main() {
 		&check.FireHOL{},
 		&check.Geo{},
 		&check.RDAP{},
+		&check.RPKI{},
 		&check.Shodan{},
 		&check.Tor{},
 	)

@@ -10,6 +10,7 @@ dns     one.one.one.one
 firehol false
 geo     Sydney, Australia
 rdap    APNIC-LABS 1.1.1.0/24, abuse: helpdesk@apnic.net
+rpki    valid, AS13335 1.1.1.0/24
 shodan  ports: 53,80,443,2082,2087,2095, tags: pqc
 tor     false
 ```
