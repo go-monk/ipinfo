@@ -3,7 +3,6 @@ package check
 import (
 	"bufio"
 	"fmt"
-	"net"
 	"net/netip"
 	"os"
 	"strings"
@@ -18,7 +17,7 @@ type ASN struct {
 	description string
 }
 
-func (a *ASN) Check(addr net.IP) error {
+func (a *ASN) Check(addr netip.Addr) error {
 	url := "https://iptoasn.com/data/ip2asn-combined.tsv.gz"
 	// The URL doesn't change so include the month in the
 	// cached file name to refresh the data monthly.
@@ -30,13 +29,8 @@ func (a *ASN) Check(addr net.IP) error {
 		return fmt.Errorf("asn: downloading %s: %w", url, err)
 	}
 
-	ip, err := netip.ParseAddr(addr.String())
-	if err != nil {
-		return fmt.Errorf("asn: parsing address: %w", err)
-	}
-
-	if err := a.search(ip, filename); err != nil {
-		return fmt.Errorf("asn: searching %s in %s: %w", ip, filename, err)
+	if err := a.search(addr, filename); err != nil {
+		return fmt.Errorf("asn: searching %s in %s: %w", addr, filename, err)
 	}
 
 	return nil

@@ -3,6 +3,7 @@ package check
 import (
 	"fmt"
 	"net"
+	"net/netip"
 	"strings"
 )
 
@@ -11,7 +12,7 @@ type DNS struct {
 	names []string
 }
 
-func (d *DNS) Check(addr net.IP) error {
+func (d *DNS) Check(addr netip.Addr) error {
 	names, err := net.LookupAddr(addr.String())
 	if err != nil {
 		return fmt.Errorf("dns: %w", err)

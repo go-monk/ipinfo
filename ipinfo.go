@@ -2,7 +2,7 @@ package main
 
 import (
 	"log"
-	"net"
+	"net/netip"
 	"os"
 
 	"gomonk.dev/ipinfo/check"
@@ -14,14 +14,15 @@ func init() {
 }
 
 func main() {
-
 	if len(os.Args) != 2 {
 		log.Fatal("supply an IP address")
 	}
-	addr := net.ParseIP(os.Args[1])
-	if addr == nil {
+
+	addr, err := netip.ParseAddr(os.Args[1])
+	if err != nil {
 		log.Fatalf("wrong IP address: %q", os.Args[1])
 	}
+	addr = addr.Unmap() // treat ::ffff:1.2.3.4 as 1.2.3.4
 
 	check.Do(addr,
 		&check.ASN{},

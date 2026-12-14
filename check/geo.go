@@ -2,7 +2,6 @@ package check
 
 import (
 	"fmt"
-	"net"
 	"net/netip"
 	"time"
 
@@ -15,7 +14,7 @@ type Geo struct {
 	country string
 }
 
-func (g *Geo) Check(addr net.IP) error {
+func (g *Geo) Check(addr netip.Addr) error {
 	name := fmt.Sprintf("dbip-city-lite-%s.mmdb", time.Now().Format("2006-01"))
 	url := "https://download.db-ip.com/free/" + name + ".gz"
 	filename, err := downloadGz(url, name)
@@ -29,12 +28,7 @@ func (g *Geo) Check(addr net.IP) error {
 	}
 	defer db.Close()
 
-	ip, err := netip.ParseAddr(addr.String())
-	if err != nil {
-		return fmt.Errorf("geo: parsing address: %w", err)
-	}
-
-	geo, err := db.City(ip)
+	geo, err := db.City(addr)
 	if err != nil {
 		return err
 	}
