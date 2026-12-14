@@ -74,5 +74,5 @@ func (a *ASN) search(ip netip.Addr, tsvFile string) error {
 }
 
 func (a ASN) String() string {
-	return fmt.Sprintf("asn: %s", a.description)
+	return fmt.Sprintf("asn\t%s", a.description)
 }

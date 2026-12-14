@@ -24,5 +24,5 @@ func (d *DNS) Check(addr netip.Addr) error {
 }
 
 func (d DNS) String() string {
-	return fmt.Sprintf("dns: %s", strings.Join(d.names, ","))
+	return fmt.Sprintf("dns\t%s", strings.Join(d.names, ","))
 }

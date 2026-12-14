@@ -40,5 +40,5 @@ func (g *Geo) Check(addr netip.Addr) error {
 }
 
 func (g Geo) String() string {
-	return fmt.Sprintf("geo: %s, %s", g.city, g.country)
+	return fmt.Sprintf("geo\t%s, %s", g.city, g.country)
 }
