@@ -19,7 +19,7 @@ func (a *ASN) Check(addr net.IP) error {
 		"https://download.db-ip.com/free/dbip-asn-lite-%s.mmdb.gz",
 		time.Now().Format("2006-01"),
 	)
-	filename, err := download(url)
+	filename, err := downloadGz(url)
 	if err != nil {
 		return fmt.Errorf("asn: downloading %s: %w", url, err)
 	}

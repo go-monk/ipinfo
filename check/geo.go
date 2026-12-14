@@ -24,10 +24,10 @@ type Geo struct {
 	country string
 }
 
-// download downloads a gz file from the URL and returns the path to the
+// downloadGz downloads a gz file from the URL and returns the path to the
 // downloaded and gunzipped file. If the file already exists its path is
-// returned and no download nor gunzipping happens.
-func download(URL string) (string, error) {
+// returned and no downloading nor gunzipping happens.
+func downloadGz(URL string) (string, error) {
 	parsedURL, err := url.Parse(URL)
 	if err != nil {
 		return "", err
@@ -93,7 +93,7 @@ func (g *Geo) Check(addr net.IP) error {
 		"https://download.db-ip.com/free/dbip-city-lite-%s.mmdb.gz",
 		time.Now().Format("2006-01"),
 	)
-	filename, err := download(url)
+	filename, err := downloadGz(url)
 	if err != nil {
 		return fmt.Errorf("geo: downloading %s: %w", url, err)
 	}
