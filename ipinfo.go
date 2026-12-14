@@ -29,6 +29,7 @@ func main() {
 		&check.Cloud{},
 		&check.DNS{},
 		&check.Geo{},
+		&check.RDAP{},
 		&check.Tor{},
 	)
 }

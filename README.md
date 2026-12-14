@@ -8,6 +8,7 @@ asn     CLOUDFLARENET - Cloudflare, Inc.
 cloud   false
 dns     one.one.one.one
 geo     Sydney, Australia
+rdap    APNIC-LABS 1.1.1.0/24, abuse: helpdesk@apnic.net
 tor     false
 ```
 
