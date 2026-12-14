@@ -1,4 +1,4 @@
-HOSTS := amazon.com spotify.com oracle.com
+HOSTS := spotify.com oracle.com tor-exit-read-me.dfri.se
 
 .PHONY: test
 test:

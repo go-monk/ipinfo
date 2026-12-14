@@ -8,6 +8,7 @@ asn     CLOUDFLARENET - Cloudflare, Inc.
 cloud   false
 dns     one.one.one.one
 geo     Sydney, Australia
+tor     false
 ```
 
 Or run it without installing:
