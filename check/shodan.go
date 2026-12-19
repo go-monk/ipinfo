@@ -10,22 +10,16 @@ import (
 	"time"
 )
 
-// Shodan provides open ports, tags and known vulnerabilities of the IP
-// address. The data is taken from https://internetdb.shodan.io.
+// Shodan provides open ports, tags, cpes and known vulnerabilities.
 type Shodan struct {
 	found bool
+	cpes  []string
 	ports []int
 	tags  []string
 	vulns []string
 }
 
 func (s *Shodan) Check(addr netip.Addr) error {
-	// InternetDB returns data for private addresses too; it's about some
-	// other network's host so don't ask.
-	if !addr.IsGlobalUnicast() || addr.IsPrivate() {
-		return nil
-	}
-
 	url := "https://internetdb.shodan.io/" + addr.String()
 	client := &http.Client{Timeout: 10 * time.Second}
 	resp, err := client.Get(url)
@@ -44,6 +38,7 @@ func (s *Shodan) Check(addr netip.Addr) error {
 
 	var data struct {
 		Ports []int    `json:"ports"`
+		CPEs  []string `json:"cpes"`
 		Tags  []string `json:"tags"`
 		Vulns []string `json:"vulns"`
 	}
@@ -52,6 +47,7 @@ func (s *Shodan) Check(addr netip.Addr) error {
 	}
 
 	s.found = true
+	s.cpes = data.CPEs
 	s.ports = data.Ports
 	s.tags = data.Tags
 	s.vulns = data.Vulns
@@ -70,8 +66,9 @@ func (s Shodan) String() string {
 	if len(s.vulns) > 0 {
 		vulns = bad(strings.Join(s.vulns, ","))
 	}
-	return fmt.Sprintf("shodan\t%s %s %s",
+	return fmt.Sprintf("shodan\t%s %s %s %s",
 		strings.Join(ports, ","),
+		strings.Join(s.cpes, ","),
 		strings.Join(s.tags, ","),
 		vulns,
 	)
