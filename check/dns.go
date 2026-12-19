@@ -28,5 +28,8 @@ func (d *DNS) Check(addr netip.Addr) error {
 }
 
 func (d DNS) String() string {
+	if len(d.names) == 0 {
+		return ""
+	}
 	return fmt.Sprintf("dns\t%s", strings.Join(d.names, ","))
 }

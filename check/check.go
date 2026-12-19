@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/netip"
 	"os"
+	"sync"
 	"text/tabwriter"
 )
 
@@ -15,13 +16,19 @@ type Checker interface {
 	fmt.Stringer
 }
 
-// Run gets and prints information about an IP address by using the checkers.
+// Run concurrently runs the checkers on an IP address and prints the results
+// in the order the checkers were given, followed by any errors.
 func Run(addr netip.Addr, checkers ...Checker) {
+	errs := make([]error, len(checkers))
+	var wg sync.WaitGroup
+	for i, checker := range checkers {
+		wg.Go(func() { errs[i] = checker.Check(addr) })
+	}
+	wg.Wait()
+
 	tw := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
-	var errs []error
-	for _, checker := range checkers {
-		if err := checker.Check(addr); err != nil {
-			errs = append(errs, err)
+	for i, checker := range checkers {
+		if errs[i] != nil {
 			continue
 		}
 		if s := checker.String(); s != "" {
@@ -29,6 +36,7 @@ func Run(addr netip.Addr, checkers ...Checker) {
 		}
 	}
 	tw.Flush()
+
 	for _, err := range errs {
 		log.Print(err)
 	}
