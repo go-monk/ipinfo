@@ -70,9 +70,9 @@ func (s Shodan) String() string {
 	if len(s.vulns) > 0 {
 		vulns = bad(strings.Join(s.vulns, ","))
 	}
-	return facts(
-		"ports", strings.Join(ports, ","),
-		"tags", strings.Join(s.tags, ","),
-		"vulns", vulns,
+	return fmt.Sprintf("shodan\t%s %s %s",
+		strings.Join(ports, ","),
+		strings.Join(s.tags, ","),
+		vulns,
 	)
 }

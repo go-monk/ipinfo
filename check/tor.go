@@ -9,8 +9,7 @@ import (
 	"time"
 )
 
-// Tor tells whether the IP address is a Tor exit node. The data is taken from
-// https://check.torproject.org/torbulkexitlist.
+// Tor tells whether the IP address is a Tor exit node.
 type Tor struct {
 	isExit bool
 }
@@ -54,5 +53,5 @@ func (t Tor) String() string {
 	if !t.isExit {
 		return ""
 	}
-	return facts("tor", warn("exit node"))
+	return fmt.Sprintf("tor\t%s", warn("exit node"))
 }

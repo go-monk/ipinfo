@@ -9,8 +9,7 @@ import (
 	"time"
 )
 
-// ASN provides the autonomous system (AS) of the IP address. The data is
-// taken from https://iptoasn.com.
+// ASN provides the autonomous system number and ownership.
 type ASN struct {
 	number      string
 	countryCode string
@@ -77,5 +76,5 @@ func (a ASN) String() string {
 	if a.number == "" || a.number == "0" {
 		return "" // AS0 means not routed.
 	}
-	return facts("asn", fmt.Sprintf("AS%s %s", a.number, a.description))
+	return fmt.Sprintf("asn\tAS%s %s", a.number, a.description)
 }

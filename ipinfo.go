@@ -25,15 +25,9 @@ func main() {
 	addr = addr.Unmap() // treat ::ffff:1.2.3.4 as 1.2.3.4
 
 	check.Do(addr,
-		// Names and location.
 		&check.DNS{},
 		&check.Geo{},
-		// Network.
 		&check.ASN{},
-		&check.RDAP{},
-		&check.RPKI{},
-		&check.Cloud{},
-		// Reputation and exposure.
 		&check.FireHOL{},
 		&check.Tor{},
 		&check.Shodan{},

@@ -9,9 +9,7 @@ import (
 	"time"
 )
 
-// FireHOL tells whether the IP address is on the FireHOL level 1 blocklist
-// and if so in which prefix. The list combines Spamhaus DROP and EDROP,
-// DShield, Feodo and bogons. See https://iplists.firehol.org/?ipset=firehol_level1.
+// FireHOL tells whether the IP address is on the FireHOL level 1 blocklist.
 type FireHOL struct {
 	listed bool
 	prefix netip.Prefix
@@ -75,5 +73,5 @@ func (f FireHOL) String() string {
 	if !f.listed {
 		return ""
 	}
-	return facts("blocklist", bad("firehol_level1 "+f.prefix.String()))
+	return fmt.Sprintf("firehol\t%s", bad(f.prefix.String()))
 }

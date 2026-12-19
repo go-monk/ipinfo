@@ -1,3 +1,4 @@
+// Package check provides functions for getting and printing information about an IP address.
 package check
 
 import (
@@ -6,7 +7,6 @@ import (
 	"net/netip"
 	"os"
 	"regexp"
-	"strings"
 	"text/tabwriter"
 )
 
@@ -41,18 +41,6 @@ func Do(addr netip.Addr, checkers ...Checker) {
 	for _, err := range errs {
 		log.Print(err)
 	}
-}
-
-// facts formats key-value pairs as lines for String, skipping pairs with an
-// empty value.
-func facts(kv ...string) string {
-	var lines []string
-	for i := 0; i+1 < len(kv); i += 2 {
-		if kv[i+1] != "" {
-			lines = append(lines, kv[i]+"\t"+kv[i+1])
-		}
-	}
-	return strings.Join(lines, "\n")
 }
 
 // Colors for values that are a verdict. Only values are colored (they're the

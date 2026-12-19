@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-// DNS provides human readable names associated with the IP address.
+// DNS provides human readable names.
 type DNS struct {
 	names []string
 }
@@ -28,5 +28,5 @@ func (d *DNS) Check(addr netip.Addr) error {
 }
 
 func (d DNS) String() string {
-	return facts("dns", strings.Join(d.names, ","))
+	return fmt.Sprintf("dns\t%s", strings.Join(d.names, ","))
 }

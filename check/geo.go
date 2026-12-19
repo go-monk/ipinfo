@@ -9,7 +9,7 @@ import (
 	"github.com/oschwald/geoip2-golang/v2"
 )
 
-// Geo represents the geographical location of an IP address.
+// Geo represents the geographical location.
 type Geo struct {
 	city    string
 	country string
@@ -47,5 +47,5 @@ func (g Geo) String() string {
 			parts = append(parts, p)
 		}
 	}
-	return facts("geo", strings.Join(parts, ", "))
+	return fmt.Sprintf("geo\t%s", strings.Join(parts, ", "))
 }
