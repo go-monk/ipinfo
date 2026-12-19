@@ -7,6 +7,8 @@ import (
 	"os"
 	"strings"
 	"time"
+
+	"gomonk.dev/ipinfo/color"
 )
 
 // Tor tells whether the IP address is a Tor exit node.
@@ -53,5 +55,5 @@ func (t Tor) String() string {
 	if !t.isExit {
 		return ""
 	}
-	return fmt.Sprintf("tor\t%s", warn("exit node"))
+	return fmt.Sprintf("tor\t%s", color.Yellow("exit node"))
 }

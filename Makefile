@@ -1,10 +1,7 @@
-HOSTS := spotify.com oracle.com tor-exit-read-me.dfri.se
+IPs := 1.1.1.1 217.60.195.1 171.25.193.79
 
-.PHONY: run
 run:
-	@for d in $(HOSTS); do \
-		ip=$$(dig +short $$d | head -n 1); \
-		echo "== $$d ($$ip)"; \
-		if [ -z "$$ip" ]; then echo "can't resolve $$d"; continue; fi; \
+	@for ip in $(IPs); do \
+		echo "== $$ip"; \
 		go run . $$ip; \
 	done

@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"gomonk.dev/ipinfo/color"
 )
 
 // Shodan provides open ports, tags, cpes and known vulnerabilities.
@@ -64,7 +66,7 @@ func (s Shodan) String() string {
 	}
 	var vulns string
 	if len(s.vulns) > 0 {
-		vulns = bad(strings.Join(s.vulns, ","))
+		vulns = color.Red(strings.Join(s.vulns, ","))
 	}
 	return fmt.Sprintf("shodan\t%s %s %s %s",
 		strings.Join(ports, ","),

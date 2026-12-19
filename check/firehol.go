@@ -7,6 +7,8 @@ import (
 	"os"
 	"strings"
 	"time"
+
+	"gomonk.dev/ipinfo/color"
 )
 
 // FireHOL tells whether the IP address is on the FireHOL level 1 blocklist.
@@ -73,5 +75,5 @@ func (f FireHOL) String() string {
 	if !f.listed {
 		return ""
 	}
-	return fmt.Sprintf("firehol\t%s", bad(f.prefix.String()))
+	return fmt.Sprintf("firehol\t%s", color.Red(f.prefix.String()))
 }

@@ -10,4 +10,6 @@ asn     AS13335 CLOUDFLARENET - Cloudflare, Inc.
 shodan  53,80,443,2082,2087,2095,8080 pqc
 ```
 
+The information is gathered in a passive way, i.e. ipinfo does not connect to it.
+
 It's easy to extend, just implement the `Checker` interface.

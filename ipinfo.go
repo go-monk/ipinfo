@@ -24,7 +24,7 @@ func main() {
 	}
 	addr = addr.Unmap() // treat ::ffff:1.2.3.4 as 1.2.3.4
 
-	check.Do(addr,
+	check.Run(addr,
 		&check.DNS{},
 		&check.Geo{},
 		&check.ASN{},
