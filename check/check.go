@@ -38,6 +38,8 @@ func Run(addr netip.Addr, checkers ...Checker) {
 	tw.Flush()
 
 	for _, err := range errs {
-		log.Print(err)
+		if err != nil {
+			log.Print(err)
+		}
 	}
 }
