@@ -17,7 +17,8 @@ type Checker interface {
 }
 
 // Run concurrently runs the checkers on an IP address and prints the results
-// in the order the checkers were given, followed by any errors.
+// in the order the checkers were given, followed by any errors. Tabbed columns
+// are properly aligned.
 func Run(addr netip.Addr, checkers ...Checker) {
 	errs := make([]error, len(checkers))
 	var wg sync.WaitGroup

@@ -1,3 +1,4 @@
+// Package color improves information value of the output by adding colors.
 package color
 
 import (
