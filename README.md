@@ -7,9 +7,9 @@ $ ipinfo 1.1.1.1
 dns     one.one.one.one
 geo     Sydney, Australia
 asn     AS13335 CLOUDFLARENET - Cloudflare, Inc.
-shodan  53,80,443,2082,2087,2095,8080 pqc
+shodan  53,80,443,2082,2087,8080 cpe:/a:cloudflare:cloudflare pqc
 ```
 
-The information is gathered in a passive way, i.e. ipinfo does not connect to it.
+The information is gathered in a passive way, i.e. ipinfo does not connect to the IP address.
 
 It's easy to extend, just implement the `Checker` interface.
